@@ -18,12 +18,13 @@ See docs/CONTRACTS.md for all JSON formats.
 Only edit your own folder.
 
 ## Git workflow
-1. git checkout main && git pull
-2. git checkout -b <area>/<task>        e.g. ml/intent-classifier
-3. work, then: git add . && git commit -m "message"
-4. git push -u origin <area>/<task>
-5. Open a Pull Request on GitHub, tag the lead.
-Never push directly to main.
+1. `git checkout main && git pull`
+2. `git checkout -b <area>/<task>` (example: `ml/intent-classifier`)
+3. Work, then: `git add . && git commit -m "message"`
+4. `git push -u origin <area>/<task>`
+5. Open a Pull Request on GitHub and tag the lead.
+
+**Never push directly to main.**
 
 ## Run everything
 | Task | Mac | Windows |
