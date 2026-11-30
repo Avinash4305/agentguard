@@ -6,10 +6,10 @@ All enum values are UPPERCASE. JSON field names are exactly as written below.
 
 | Service | Owner | Port |
 |---|---|---|
-| Backend (Spring Boot) | Lead | 8080 |
-| ML service | Member 2 | 8001 |
-| Scanner service | Member 3 | 8002 |
-| Lab vulnerable API | Member 3 | 8003 |
+| Backend (Spring Boot) | Avinash | 8080 |
+| ML service | Member 2 | Vamsi Krishna |
+| Scanner service | Amjad Ali | 8002 |
+| Lab vulnerable API | Amjad Ali | 8003 |
 
 ## 1. ML service (Member 2)
 
