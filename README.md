@@ -11,9 +11,9 @@ See docs/CONTRACTS.md for all JSON formats.
 ## Team and ownership
 | Folder | Owner |
 |---|---|
-| backend/ | Lead |
-| ml-service/ | Member 2 |
-| scanner-service/, docs/ | Member 3 |
+| backend/ | Avinash |
+| ml-service/ | Vamsi Krishna |
+| scanner-service/, docs/ | Amjad Ali |
 
 Only edit your own folder.
 
