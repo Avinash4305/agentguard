@@ -43,3 +43,7 @@ __pycache__/
 backend/data/
 *.db
 .env
+
+# Eclipse workspace (never inside the repo)
+.metadata/
+RemoteSystemsTempFiles/
