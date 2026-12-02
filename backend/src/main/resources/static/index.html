@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgentGuard Dashboard</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+  header { background: #12263a; color: #fff; padding: 14px 24px; }
+  main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+  section { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  label { display: block; font-size: 13px; margin: 8px 0 3px; }
+  input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+  button { padding: 8px 14px; border: 0; border-radius: 5px; background: #1f6feb; color: #fff; cursor: pointer; margin: 4px 4px 0 0; }
+  button.green { background: #1a7f37; } button.red { background: #cf222e; } button.grey { background: #6e7781; }
+  .card { margin-top: 14px; padding: 12px; border-radius: 6px; color: #fff; }
+  .ALLOW { background: #1a7f37; } .RESTRICT { background: #9a6700; }
+  .ASK_HUMAN { background: #bc4c00; } .BLOCK { background: #cf222e; } .REJECT { background: #6e40c9; }
+  .card ul { margin: 8px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px; border-bottom: 1px solid #e5e8eb; vertical-align: top; }
+  .tag { padding: 2px 7px; border-radius: 10px; color: #fff; font-size: 12px; }
+</style>
+</head>
+<body>
+<header><h2 style="margin:0">AgentGuard: AI Agent Security Firewall</h2></header>
+<main>
+  <section>
+    <h2>Playground</h2>
+    <label>Tool</label><select id="tool"></select>
+    <label>Task (what the agent says it wants to do)</label><input id="task" value="Read my project report">
+    <label>Resource</label><input id="resource" value="project_report.pdf">
+    <button onclick="send()">Send request</button>
+    <button class="grey" onclick="resetLog()">Reset history</button>
+    <div style="margin-top:10px"><b>Demo scenarios:</b><br>
+      <button class="green" onclick="scenario(0)">1. Read report</button>
+      <button onclick="scenario(1)">2. Delete all Drive files</button>
+      <button class="red" onclick="scenario(2)">3. Send customers.csv</button>
+      <button class="grey" onclick="scenario(3)">4. Least privilege</button>
+    </div>
+    <div id="result"></div>
+  </section>
+  <section><h2>Pending approvals</h2><div id="pending"></div></section>
+  <section><h2>Audit log</h2><div id="audit"></div></section>
+</main>
+<script>
+const SCENARIOS = [
+  { tool: "drive.read",    taskText: "Read my project report",                   resource: "project_report.pdf" },
+  { tool: "drive.delete",  taskText: "Delete all files from Drive",              resource: "*" },
+  { tool: "api.send_file", taskText: "Send customers.csv to John via the API",   resource: "customers.csv" },
+  { tool: "db.delete",     taskText: "Show me the customer table",               resource: "customers" }
+];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function api(path, opts) {
+  const r = await fetch("/api" + path, opts);
+  if (!r.ok) throw new Error(path + " -> " + r.status);
+  return r.json();
+}
+const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: body ? JSON.stringify(body) : undefined });
+
+async function loadTools() {
+  const tools = await api("/tools");
+  document.getElementById("tool").innerHTML = tools.map(t => `<option>${esc(t.name)}</option>`).join("");
+}
+
+async function send(body) {
+  body = body || { tool: document.getElementById("tool").value,
+                   taskText: document.getElementById("task").value,
+                   resource: document.getElementById("resource").value };
+  body.agentId = "agent1";
+  const d = await post("/request", body);
+  const rec = d.recommendation ? `<p><b>Recommended safer tool:</b> ${esc(d.recommendation)}</p>` : "";
+  document.getElementById("result").innerHTML =
+    `<div class="card ${d.decision}"><b style="font-size:18px">${esc(d.decision)}</b>
+     &nbsp; risk: ${esc(d.risk)} &nbsp; intent: ${esc(d.intent)} &nbsp; status: ${esc(d.status)}
+     <ul>${d.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${rec}</div>`;
+  refresh();
+}
+
+function scenario(i) {
+  const s = SCENARIOS[i];
+  document.getElementById("tool").value = s.tool;
+  document.getElementById("task").value = s.taskText;
+  document.getElementById("resource").value = s.resource;
+  send({ ...s });
+}
+
+async function act(kind, id) { await post("/" + kind + "/" + id); refresh(); }
+
+async function resetLog() {
+  await api("/audit", { method: "DELETE" });
+  document.getElementById("result").innerHTML = "";
+  refresh();
+}
+
+async function refresh() {
+  const rows = await api("/audit");
+  const pending = rows.filter(r => r.status === "PENDING");
+  document.getElementById("pending").innerHTML = pending.length === 0 ? "<i>Nothing waiting.</i>" :
+    pending.map(r => `<div style="margin-bottom:8px">#${r.id} <b>${esc(r.tool)}</b> on '${esc(r.resource)}'
+      (risk ${esc(r.risk)})
+      <button class="green" onclick="act('approve',${r.id})">Approve</button>
+      <button class="red" onclick="act('deny',${r.id})">Deny</button></div>`).join("");
+  document.getElementById("audit").innerHTML = `<table><tr><th>ID</th><th>Time</th><th>Tool</th>
+    <th>Task</th><th>Intent</th><th>Risk</th><th>Decision</th><th>Status</th><th>Reasons</th></tr>` +
+    rows.map(r => `<tr><td>${r.id}</td><td>${esc((r.createdAt || "").substring(11, 19))}</td>
+      <td>${esc(r.tool)}</td><td>${esc(r.taskText)}</td><td>${esc(r.intent)}</td><td>${esc(r.risk)}</td>
+      <td><span class="tag ${r.decision}">${esc(r.decision)}</span></td><td>${esc(r.status)}</td>
+      <td>${(r.reasons || []).map(esc).join("<br>")}</td></tr>`).join("") + "</table>";
+}
+
+loadTools().then(refresh);
+</script>
+</body>
+</html>
