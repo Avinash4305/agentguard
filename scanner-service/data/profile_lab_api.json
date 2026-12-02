@@ -1,0 +1,23 @@
+{
+  "api_id": "lab_api",
+  "auth_required": false,
+  "https": false,
+  "cors_misconfigured": true,
+  "missing_headers": 3,
+  "pii_found": [
+    "email",
+    "phone"
+  ],
+  "secrets_found": 1,
+  "anomaly_score": 0.72,
+  "api_risk": 0.95,
+  "source": "scan",
+  "scanned_at": "2026-12-02T06:11:14+00:00",
+  "findings": [
+    "No authentication required: GET /users",
+    "No authentication required: POST /upload",
+    "API served over plain HTTP",
+    "CORS allows untrusted origin (Access-Control-Allow-Origin: *)",
+    "Missing security headers: x-frame-options, strict-transport-security, content-security-policy"
+  ]
+}
