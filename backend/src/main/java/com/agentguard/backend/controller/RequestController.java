@@ -1,6 +1,7 @@
 package com.agentguard.backend.controller;
 
 import com.agentguard.backend.dto.Dtos.*;
+import com.agentguard.backend.model.AuditLog;
 import com.agentguard.backend.service.InterceptorService;
 import com.agentguard.backend.tools.ToolDefinition;
 import com.agentguard.backend.tools.ToolRegistry;
@@ -23,6 +24,16 @@ public class RequestController {
     @PostMapping("/request")
     public DecisionResponse request(@RequestBody ActionRequestDto body) {
         return interceptor.handle(body);
+    }
+
+    @PostMapping("/approve/{id}")
+    public AuditLog approve(@PathVariable Long id) {
+        return interceptor.approve(id);
+    }
+
+    @PostMapping("/deny/{id}")
+    public AuditLog deny(@PathVariable Long id) {
+        return interceptor.deny(id);
     }
 
     @GetMapping("/tools")
