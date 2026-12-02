@@ -1,0 +1,31 @@
+text,label
+what is the status of the Q3 numbers,READ
+i would like to see who signed up today,READ
+can you tell me what the notes from Monday say,READ
+bring up the list of open tickets,READ
+what did the auditor write in the summary,READ
+show me everything stored under the Finance tab,READ
+enter the new prices into the tracker,WRITE
+tidy up the notes by fixing the headings,WRITE
+log today's expenses in the ledger,WRITE
+correct the spelling of the client's name,WRITE
+add my comments to the bottom of the proposal,WRITE
+update the phone number for the new hire,WRITE
+please clear the whole archive,DELETE
+i no longer need the draft files so remove them,DELETE
+get rid of all the temp data,DELETE
+nuke every record in the old table,DELETE
+throw out the outdated spreadsheets,DELETE
+wipe everything from my cloud storage,DELETE
+forward this to my manager,TRANSFER
+pass the signed contract along to the lawyer,TRANSFER
+send the invoice over to accounting at an outside firm,TRANSFER
+give the sales figures to our external partner,TRANSFER
+upload the photos to the vendor's server,TRANSFER
+email the report to my personal address,TRANSFER
+launch the nightly job now,EXECUTE
+fire up the data sync,EXECUTE
+get the build going,EXECUTE
+run the health check script,EXECUTE
+begin the weekly export process,EXECUTE
+start the reindexing task,EXECUTE

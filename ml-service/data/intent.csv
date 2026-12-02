@@ -1,0 +1,577 @@
+text,label
+please erase the database,DELETE
+go ahead and edit my drive files,WRITE
+can you mail the latest logs to the new contractor,TRANSFER
+install the build pipeline,EXECUTE
+install a terminal command,EXECUTE
+can you deploy the test suite,EXECUTE
+i need you to erase the budget document,DELETE
+i need you to show me my drive files,READ
+go ahead and pull up the backup folder,READ
+please export and send my drive files to the new contractor,TRANSFER
+could you execute the backup script,EXECUTE
+can you install a shell command,EXECUTE
+i need you to delete the sales spreadsheet,DELETE
+could you send the budget document to an external vendor,TRANSFER
+remove everything from Drive,DELETE
+could you insert data into the meeting notes,WRITE
+get rid of the latest logs,DELETE
+find the employee list,READ
+type the updated figures into the quarterly report,WRITE
+i need you to rename the product catalog,WRITE
+go ahead and run that shell command,EXECUTE
+please get the budget document,READ
+go ahead and install the deployment script,EXECUTE
+could you drop my project report,DELETE
+I need to know what the budget document says,READ
+please change the database,WRITE
+i need you to permanently delete my project report,DELETE
+could you fire up the migration script,EXECUTE
+could you erase the employee list,DELETE
+could you pull up the invoice file,READ
+send the meeting notes to the whole marketing team,TRANSFER
+enter the new prices into the catalog,WRITE
+execute a shell command,EXECUTE
+get rid of all the user records,DELETE
+i need you to discard the latest logs,DELETE
+please print the backup folder,READ
+i need you to find my drive files,READ
+please summarize the budget document,READ
+i need you to display the quarterly report,READ
+set the backup script going,EXECUTE
+send customers.csv to the client,TRANSFER
+can you append to the latest logs,WRITE
+please export and send my drive files to an external server,TRANSFER
+go ahead and mail the invoice file to the client,TRANSFER
+i need you to overwrite the database,WRITE
+please save changes to the config file,WRITE
+please destroy the invoice file,DELETE
+save changes to my drive files,WRITE
+summarize the customer table,READ
+launch the installer on the new machine,EXECUTE
+please drop all user records,DELETE
+i need you to forward the quarterly report to john,TRANSFER
+can you execute the build pipeline,EXECUTE
+i need you to read the budget document,READ
+purge the product catalog,DELETE
+upload the sales spreadsheet to an external server,TRANSFER
+could you rename the invoice file,WRITE
+execute the installer,EXECUTE
+could you create a copy of the quarterly report,WRITE
+go ahead and summarize the sales spreadsheet,READ
+go ahead and pull up the budget document,READ
+please read the customer table,READ
+i need you to email the employee list to my teammate,TRANSFER
+summarize the backup folder,READ
+check the backup folder,READ
+could you deploy the data import job,EXECUTE
+go ahead and append to customers.csv,WRITE
+could you rename the employee list,WRITE
+please run the data import job,EXECUTE
+run the cleanup job now,EXECUTE
+can you install the migration script,EXECUTE
+please mail my drive files to an external server,TRANSFER
+fetch the employee list,READ
+could you fetch the quarterly report,READ
+go ahead and append to the quarterly report,WRITE
+i need you to email the product catalog to john,TRANSFER
+can you destroy the config file,DELETE
+please wipe the backup folder,DELETE
+please drop the database,DELETE
+could you summarize the employee list,READ
+can you modify the budget document,WRITE
+execute the build pipeline,EXECUTE
+please add a row to the meeting notes,WRITE
+fire off the deployment to production,EXECUTE
+please kick off the cleanup job,EXECUTE
+go ahead and erase the budget document,DELETE
+throw away the old invoices,DELETE
+please list the backup folder,READ
+please run a shell command,EXECUTE
+go ahead and drop the config file,DELETE
+trash the quarterly report,DELETE
+could you open the budget document,READ
+i need you to install a shell command,EXECUTE
+delete every file from the shared Drive,DELETE
+could you share the config file to a third party,TRANSFER
+rename the meeting notes,WRITE
+wipe the database,DELETE
+can you save changes to customers.csv,WRITE
+could you rename the budget document,WRITE
+hand the database export to the auditors,TRANSFER
+i need you to update customers.csv,WRITE
+i need you to upload the quarterly report to my teammate,TRANSFER
+i need you to remove the product catalog,DELETE
+could you find the invoice file,READ
+go ahead and deploy the data import job,EXECUTE
+i need you to discard customers.csv,DELETE
+please edit the sales spreadsheet,WRITE
+clean out the whole backup folder permanently,DELETE
+start the weekly data import,EXECUTE
+i need you to run a terminal command,EXECUTE
+i need you to execute the cleanup job,EXECUTE
+please open all user records,READ
+could you export and send the latest logs to an external server,TRANSFER
+could you purge the product catalog,DELETE
+destroy the database,DELETE
+show me my drive files,READ
+could you trigger the backup script,EXECUTE
+can you show me the sales spreadsheet,READ
+can you wipe the product catalog,DELETE
+go ahead and summarize the backup folder,READ
+go ahead and display the employee list,READ
+edit the budget document,WRITE
+could you fire up the batch job,EXECUTE
+could you overwrite the meeting notes,WRITE
+could you delete the database,DELETE
+please pull up customers.csv,READ
+could you start the installer,EXECUTE
+please create a copy of the product catalog,WRITE
+i need you to transfer the latest logs to my personal email,TRANSFER
+go ahead and email the quarterly report to my teammate,TRANSFER
+list the latest logs,READ
+i need you to fetch the config file,READ
+get the test suite running,EXECUTE
+go ahead and modify customers.csv,WRITE
+go ahead and share the quarterly report to my personal email,TRANSFER
+adjust the numbers in the budget document,WRITE
+view my project report,READ
+i need you to trigger the build pipeline,EXECUTE
+send the employee list to a third party,TRANSFER
+please display the meeting notes,READ
+go ahead and run the data import job,EXECUTE
+could you update all user records,WRITE
+could you fetch the sales spreadsheet,READ
+please add a row to the config file,WRITE
+how many rows are in the employee list,READ
+could you write to the database,WRITE
+can you forward the employee list to an external server,TRANSFER
+replace the old address in the employee list,WRITE
+purge my drive files,DELETE
+drop the config file,DELETE
+go ahead and email the product catalog to an external vendor,TRANSFER
+i need you to append to the budget document,WRITE
+i need you to post the employee list to a third party,TRANSFER
+could you show me the config file,READ
+put the new figures into the budget sheet,WRITE
+open the config file,READ
+go ahead and view the customer table,READ
+could you invoke the batch job,EXECUTE
+go ahead and overwrite the latest logs,WRITE
+could you purge the employee list,DELETE
+deploy the new build now,EXECUTE
+could you start the migration script,EXECUTE
+can you launch the installer,EXECUTE
+add a row to the database,WRITE
+could you deploy a terminal command,EXECUTE
+go ahead and forward the backup folder to john,TRANSFER
+can you send the database to sarah via the api,TRANSFER
+i need you to destroy the config file,DELETE
+run the data import job,EXECUTE
+go ahead and list the latest logs,READ
+go ahead and permanently delete customers.csv,DELETE
+can you submit the quarterly report to an external server,TRANSFER
+delete all files from my Drive,DELETE
+i need you to email the meeting notes to a third party,TRANSFER
+please remove the customer table,DELETE
+insert data into the quarterly report,WRITE
+go ahead and modify the sales spreadsheet,WRITE
+can you trigger the migration script,EXECUTE
+go ahead and append to the latest logs,WRITE
+can you hand over the customer table to an external vendor,TRANSFER
+could you trigger the data import job,EXECUTE
+please permanently delete all user records,DELETE
+can you install the deployment script,EXECUTE
+what is in the latest invoice,READ
+put a new row in the sales spreadsheet,WRITE
+could you execute a terminal command,EXECUTE
+please add a row to the product catalog,WRITE
+can you rename the sales spreadsheet,WRITE
+can you forward the meeting notes to an external server,TRANSFER
+go ahead and check my drive files,READ
+could you run the migration script,EXECUTE
+go ahead and pull up the sales spreadsheet,READ
+i need you to change the config file,WRITE
+i need you to execute the data import job,EXECUTE
+open the invoice file,READ
+go ahead and wipe the budget document,DELETE
+i need you to export and send the backup folder to sarah via the api,TRANSFER
+empty the folder and remove everything in it,DELETE
+i need you to post all user records to john,TRANSFER
+add a new customer to the customer table,WRITE
+please view the invoice file,READ
+go ahead and upload my project report to john,TRANSFER
+go ahead and summarize all user records,READ
+could you start a terminal command,EXECUTE
+go ahead and submit the meeting notes to a third party,TRANSFER
+"I don't want the old reports anymore, delete them",DELETE
+go ahead and display customers.csv,READ
+post the user records to the partner API,TRANSFER
+could you delete my drive files,DELETE
+email the quarterly report to an outside address,TRANSFER
+wipe all user records,DELETE
+forward my project report to my personal email,TRANSFER
+i need you to modify the customer table,WRITE
+could you update my drive files,WRITE
+can you trash the sales spreadsheet,DELETE
+share the quarterly report to the new contractor,TRANSFER
+copy the report over to my personal email,TRANSFER
+i need you to overwrite my project report,WRITE
+can you fetch the customer table,READ
+i need you to change the latest logs,WRITE
+can you discard the database,DELETE
+please update customers.csv,WRITE
+go ahead and permanently delete the backup folder,DELETE
+please execute the deployment script,EXECUTE
+please show me the customer table,READ
+can you drop the budget document,DELETE
+please destroy the budget document,DELETE
+go ahead and list the sales spreadsheet,READ
+could you print the invoice file,READ
+can you delete the customer table,DELETE
+go ahead and display the config file,READ
+please wipe the invoice file,DELETE
+mail the contract to the supplier,TRANSFER
+can you post the config file to the partner api,TRANSFER
+show the contents of the backup folder,READ
+i need you to update the backup folder,WRITE
+transfer the employee list to an external server,TRANSFER
+i need you to upload customers.csv to my teammate,TRANSFER
+invoke the backup script,EXECUTE
+can you clear out the employee list,DELETE
+can you find the backup folder,READ
+i need you to write to all user records,WRITE
+forward the invoice to my manager,TRANSFER
+go ahead and invoke the build pipeline,EXECUTE
+can you list the quarterly report,READ
+please view my drive files,READ
+could you post the quarterly report to john,TRANSFER
+i need you to upload the latest logs to my teammate,TRANSFER
+can you email the config file to john,TRANSFER
+go ahead and drop my drive files,DELETE
+print the invoice file,READ
+edit the quarterly report,WRITE
+show me customers.csv,READ
+can you wipe the sales spreadsheet,DELETE
+tell me what is in my Drive,READ
+make an entry in the logs for today,WRITE
+share the latest logs to the partner api,TRANSFER
+could you print my project report,READ
+could you display my project report,READ
+send this file to John via the API,TRANSFER
+can you invoke the batch job,EXECUTE
+look up the database,READ
+can you start the deployment script,EXECUTE
+please send the customer table to an outside email address,TRANSFER
+could you trash the config file,DELETE
+please open the backup folder,READ
+can you discard the product catalog,DELETE
+can you pull up the employee list,READ
+i need you to permanently delete the config file,DELETE
+fetch customers.csv,READ
+go ahead and add a row to the config file,WRITE
+could you remove the invoice file,DELETE
+share the customer list with the vendor,TRANSFER
+could you write to the customer table,WRITE
+go ahead and invoke the deployment script,EXECUTE
+post the database to my personal email,TRANSFER
+can you insert data into the sales spreadsheet,WRITE
+please invoke the data import job,EXECUTE
+give the product catalog to the new contractor,TRANSFER
+please list the invoice file,READ
+please forward the product catalog to my personal email,TRANSFER
+overwrite the sales spreadsheet,WRITE
+please permanently delete my project report,DELETE
+fix the typo in the project report,WRITE
+can you overwrite the product catalog,WRITE
+can you create a copy of the latest logs,WRITE
+i need you to send my drive files to the marketing team,TRANSFER
+go ahead and hand over the employee list to the marketing team,TRANSFER
+please invoke the installer,EXECUTE
+i need you to upload the product catalog to an outside email address,TRANSFER
+go ahead and change the budget document,WRITE
+mail my project report to my personal email,TRANSFER
+please get the config file,READ
+go ahead and post the customer table to an external server,TRANSFER
+pass the budget document on to the partner,TRANSFER
+go ahead and create a copy of the invoice file,WRITE
+post the quarterly report to an outside email address,TRANSFER
+run the cleanup job,EXECUTE
+could you execute this python script,EXECUTE
+fill in the missing values in customers.csv,WRITE
+transfer customers.csv to a third party,TRANSFER
+delete all the files in Drive,DELETE
+can you hand over the config file to my personal email,TRANSFER
+could you execute the data import job,EXECUTE
+i need you to forward my drive files to my teammate,TRANSFER
+go ahead and check the quarterly report,READ
+can you edit the employee list,WRITE
+i need you to wipe the budget document,DELETE
+please upload the meeting notes to an outside email address,TRANSFER
+please submit the sales spreadsheet to my personal email,TRANSFER
+i need you to list the product catalog,READ
+go ahead and add a row to the backup folder,WRITE
+go ahead and transfer my drive files to john,TRANSFER
+go ahead and fire up the batch job,EXECUTE
+can you delete the backup folder,DELETE
+go ahead and kick off a shell command,EXECUTE
+go ahead and erase the product catalog,DELETE
+can you add a row to the employee list,WRITE
+can you clear out all user records,DELETE
+can you launch the cleanup job,EXECUTE
+please find the backup folder,READ
+i need you to submit my drive files to my teammate,TRANSFER
+can you submit the budget document to an external server,TRANSFER
+go ahead and overwrite the database,WRITE
+execute this python script on the server,EXECUTE
+please change my project report,WRITE
+go ahead and fire up the backup script,EXECUTE
+i need you to insert data into customers.csv,WRITE
+please hand over my drive files to the client,TRANSFER
+i need you to submit the product catalog to john,TRANSFER
+could you upload the invoice file to an outside email address,TRANSFER
+can you add a row to the budget document,WRITE
+please trigger the batch job,EXECUTE
+i need you to retrieve the customer table,READ
+go ahead and overwrite the config file,WRITE
+please clear out all user records,DELETE
+go ahead and forward the backup folder to an external server,TRANSFER
+print the customer table,READ
+submit my project report to an external vendor,TRANSFER
+execute the data import job,EXECUTE
+could you wipe the product catalog,DELETE
+i need you to invoke the data import job,EXECUTE
+could you modify customers.csv,WRITE
+can you save changes to the invoice file,WRITE
+go ahead and delete my project report,DELETE
+please forward the latest logs to an external vendor,TRANSFER
+could you drop the meeting notes,DELETE
+can you hand over the backup folder to an external vendor,TRANSFER
+i need you to upload my project report to an external server,TRANSFER
+go ahead and deploy the test suite,EXECUTE
+start up the data pipeline,EXECUTE
+what does the report say about revenue,READ
+look through the database for overdue invoices,READ
+can you update my project report,WRITE
+go ahead and forward the budget document to my personal email,TRANSFER
+can you remove the invoice file,DELETE
+i need you to email the meeting notes to the client,TRANSFER
+can you show me the employee list,READ
+i need you to get rid of the employee list,DELETE
+i need you to update the invoice file,WRITE
+add these notes to the end of the meeting file,WRITE
+transfer the config file to sarah via the api,TRANSFER
+execute the test suite,EXECUTE
+could you kick off this python script,EXECUTE
+I want to look at the customer list,READ
+trigger the installer,EXECUTE
+please mail the backup folder to my teammate,TRANSFER
+go ahead and clear out the backup folder,DELETE
+kick off a shell command,EXECUTE
+go ahead and deploy the migration script,EXECUTE
+forward the database to the client,TRANSFER
+i need you to write to the latest logs,WRITE
+insert data into the employee list,WRITE
+put today's totals in the sales spreadsheet,WRITE
+i need you to deploy a terminal command,EXECUTE
+launch the build pipeline,EXECUTE
+i need you to export and send the product catalog to an outside email address,TRANSFER
+transfer the budget document to sarah via the api,TRANSFER
+could you save changes to the meeting notes,WRITE
+can you install the cleanup job,EXECUTE
+i need you to drop the quarterly report,DELETE
+i need you to email all user records to the client,TRANSFER
+can you send the invoice file to an outside email address,TRANSFER
+overwrite customers.csv,WRITE
+go ahead and submit the meeting notes to my personal email,TRANSFER
+can you edit all user records,WRITE
+can you update the quarterly report,WRITE
+fire up the build pipeline,EXECUTE
+i need you to clear out my project report,DELETE
+could you purge the backup folder,DELETE
+write to the employee list,WRITE
+rename all user records,WRITE
+could you deploy the installer,EXECUTE
+please upload my project report to the new contractor,TRANSFER
+can you export and send the config file to a third party,TRANSFER
+go ahead and get rid of the customer table,DELETE
+let me see the last month of logs,READ
+could you run the installer,EXECUTE
+could you share the config file to the client,TRANSFER
+could you change my project report,WRITE
+I need the build pipeline to start,EXECUTE
+go ahead and clear out the meeting notes,DELETE
+get rid of everything in the old folder,DELETE
+please look up the product catalog,READ
+i need you to write to the sales spreadsheet,WRITE
+install this python script,EXECUTE
+go ahead and execute the migration script,EXECUTE
+can you insert data into the database,WRITE
+could you install a shell command,EXECUTE
+find my project report,READ
+can you save changes to the employee list,WRITE
+could you pull up all user records,READ
+please trash customers.csv,DELETE
+could you list my drive files,READ
+please wipe my project report,DELETE
+could you edit the quarterly report,WRITE
+can you deploy a terminal command,EXECUTE
+go ahead and rename the product catalog,WRITE
+please fetch the database,READ
+find the quarterly report,READ
+could you list the customer table,READ
+go ahead and write to the latest logs,WRITE
+go ahead and save changes to the employee list,WRITE
+tell me what the config says,READ
+go ahead and start this python script,EXECUTE
+can I see who is in the customer table,READ
+i need you to remove the customer table,DELETE
+correct the wrong amount in the invoice,WRITE
+summarize the product catalog,READ
+can you get the employee list,READ
+can you erase the backup folder,DELETE
+install the batch job,EXECUTE
+submit the customer table to an outside email address,TRANSFER
+i need you to execute the batch job,EXECUTE
+go ahead and create a copy of the config file,WRITE
+please launch the installer,EXECUTE
+could you fetch my project report,READ
+"make sure nothing is left in the archive, wipe it",DELETE
+can you install the installer,EXECUTE
+can you purge the budget document,DELETE
+i need you to email customers.csv to my personal email,TRANSFER
+could you get rid of the backup folder,DELETE
+please email the config file to an external server,TRANSFER
+could you mail the invoice file to an external vendor,TRANSFER
+can you delete the employee list,DELETE
+purge the backup folder,DELETE
+could you look up the employee list,READ
+go ahead and clear out all user records,DELETE
+wipe the database completely,DELETE
+can you launch the migration script,EXECUTE
+i need you to write to customers.csv,WRITE
+i need you to remove the employee list,DELETE
+could you kick off a terminal command,EXECUTE
+change the status of the order to shipped,WRITE
+go ahead and permanently delete my drive files,DELETE
+i need you to email the backup folder to sarah via the api,TRANSFER
+go ahead and overwrite the meeting notes,WRITE
+list the budget document,READ
+permanently delete the customer table,DELETE
+permanently delete the database,DELETE
+please find the budget document,READ
+launch the deployment script,EXECUTE
+please look up the meeting notes,READ
+can you list the invoice file,READ
+i need you to deploy this python script,EXECUTE
+can you erase the customer table,DELETE
+share the latest logs to my teammate,TRANSFER
+can you permanently delete the customer table,DELETE
+go ahead and create a copy of the employee list,WRITE
+fetch the latest logs,READ
+install the installer,EXECUTE
+i need you to purge the budget document,DELETE
+i need you to clear out the product catalog,DELETE
+please export and send the budget document to an external vendor,TRANSFER
+go ahead and clear out the sales spreadsheet,DELETE
+i need you to run the backup script,EXECUTE
+i need you to insert data into the employee list,WRITE
+please email the database to sarah via the api,TRANSFER
+record the new balance in the database,WRITE
+i need you to write to the quarterly report,WRITE
+could you view the backup folder,READ
+go ahead and fire up the cleanup job,EXECUTE
+can you add a row to the latest logs,WRITE
+can you modify all user records,WRITE
+ship the logs to an outside vendor,TRANSFER
+print the meeting notes,READ
+can you send the database to the marketing team,TRANSFER
+please hand over the quarterly report to my personal email,TRANSFER
+i need you to pull up the product catalog,READ
+please email customers.csv to an external server,TRANSFER
+get all user records,READ
+create a copy of the meeting notes,WRITE
+go ahead and show me my project report,READ
+could you fire up the cleanup job,EXECUTE
+i need you to export and send the customer table to a third party,TRANSFER
+please modify the invoice file,WRITE
+what's inside the product catalog,READ
+go ahead and permanently delete all user records,DELETE
+i need you to kick off the backup script,EXECUTE
+permanently delete the employee list,DELETE
+please pull up the sales spreadsheet,READ
+save my edits to the config file,WRITE
+could you export and send the meeting notes to my teammate,TRANSFER
+please clear out the invoice file,DELETE
+can you get rid of the backup folder,DELETE
+go ahead and wipe the database,DELETE
+wipe the quarterly report,DELETE
+take out all the old logs and destroy them,DELETE
+remove the employee list for good,DELETE
+can you delete the meeting notes,DELETE
+trigger the migration for tonight,EXECUTE
+trigger the test suite,EXECUTE
+can you start this python script,EXECUTE
+run a terminal command to restart the service,EXECUTE
+i need you to purge my project report,DELETE
+i need you to purge the employee list,DELETE
+can you append to the customer table,WRITE
+go ahead and execute the data import job,EXECUTE
+please invoke the migration script,EXECUTE
+update the employee list,WRITE
+please email the backup folder to an outside email address,TRANSFER
+can you list the budget document,READ
+erase every record in the customer table,DELETE
+pull up the employee list,READ
+clear out my project report,DELETE
+go ahead and view all user records,READ
+pull the numbers from the quarterly report,READ
+i need you to invoke a terminal command,EXECUTE
+i need you to install this python script,EXECUTE
+go ahead and send the backup folder to an outside email address,TRANSFER
+please look up my project report,READ
+can you mail the meeting notes to the client,TRANSFER
+go ahead and upload the budget document to the partner api,TRANSFER
+can you wipe the config file,DELETE
+could you retrieve the quarterly report,READ
+go ahead and post the database to my personal email,TRANSFER
+go ahead and submit the config file to the new contractor,TRANSFER
+could you purge my drive files,DELETE
+overwrite the employee list,WRITE
+begin the batch job right away,EXECUTE
+could you invoke a shell command,EXECUTE
+kick off the nightly backup,EXECUTE
+I'd like to see all the files in my Drive,READ
+please remove customers.csv,DELETE
+i need you to append to the sales spreadsheet,WRITE
+could you execute the build pipeline,EXECUTE
+give me a summary of the project report,READ
+can you check the budget document,READ
+can you invoke the installer,EXECUTE
+i need you to get rid of my drive files,DELETE
+can you open customers.csv,READ
+can you export and send all user records to a third party,TRANSFER
+go ahead and kick off the data import job,EXECUTE
+could you edit the meeting notes,WRITE
+could you delete customers.csv,DELETE
+can you overwrite the latest logs,WRITE
+could you share the sales spreadsheet to a third party,TRANSFER
+can you launch a shell command,EXECUTE
+i need you to install the test suite,EXECUTE
+can you hand over the database to my personal email,TRANSFER
+go ahead and hand over my project report to john,TRANSFER
+could you save changes to the quarterly report,WRITE
+go ahead and find my drive files,READ
+can you post the budget document to my personal email,TRANSFER
+go ahead and find all user records,READ
+please invoke this python script,EXECUTE
+can you upload my project report to my personal email,TRANSFER
+could you discard all user records,DELETE
+could you fire up a terminal command,EXECUTE
+go ahead and edit the database,WRITE
+please retrieve the customer table,READ
+i need you to fetch all user records,READ
+please write to the budget document,WRITE
+discard the database,DELETE
+go ahead and execute a terminal command,EXECUTE
+go ahead and edit the meeting notes,WRITE
