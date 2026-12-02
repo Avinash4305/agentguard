@@ -1,0 +1,16 @@
+endpoint,status,response_size,field_count,latency_ms,pii_count
+GET /admin/config,200,82,3,2.01,1
+GET /admin/config,200,82,3,1.67,1
+GET /admin/config,200,82,3,1.57,1
+GET /admin/config,200,82,3,1.56,1
+GET /admin/config,200,82,3,2.11,1
+GET /admin/config,200,82,3,1.66,1
+GET /admin/config,200,82,3,2.14,1
+GET /admin/config,200,82,3,1.94,1
+GET /admin/config,200,82,3,1.91,1
+GET /admin/config,200,82,3,1.68,1
+GET /admin/config,200,82,3,1.56,1
+GET /admin/config,200,82,3,1.76,1
+GET /admin/config,200,82,3,2.2,1
+GET /admin/config,200,82,3,2.23,1
+GET /admin/config,200,82,3,2.69,1

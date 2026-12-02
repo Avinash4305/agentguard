@@ -19,3 +19,12 @@ Test: http://127.0.0.1:8002/docs
 
 ## Safety
 The scanner only scans 127.0.0.1 / localhost. Never scan systems you do not own.
+
+
+## Day 3 additions
+- scanner/detectors.py: PII (email, phone, card with Luhn check) and secret (API keys, JWT) detection
+- Shadow endpoint discovery: probes common paths not listed in the OpenAPI spec
+- Feature data for the anomaly model (lab API must be running):
+  python -m scanner.collect_features
+  -> response_features.csv (normal traffic), response_features_probe.csv (unusual traffic)
+- Detector self-test: python -m scanner.test_detectors
