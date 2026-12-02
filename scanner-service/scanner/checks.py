@@ -12,6 +12,13 @@ SKIP_PATHS = {"/", "/health", "/docs", "/redoc", "/openapi.json"}
 EVIL_ORIGIN = "https://evil.example"
 SAFE_STATUS = {401, 403, 404, 405, 501}   # a "no" answer to a risky method
 
+# Paths commonly left behind by developers. We only look for them on OUR lab API.
+COMMON_PATHS = [
+    "/admin", "/admin/config", "/config", "/debug", "/.env", "/backup",
+    "/internal", "/metrics", "/actuator", "/server-status", "/console",
+    "/graphql", "/swagger.json", "/api/v1/users", "/users/all",
+]
+
 
 def fetch_spec(client: httpx.Client, base: str) -> dict:
     r = client.get(f"{base}/openapi.json")
@@ -32,7 +39,8 @@ def list_endpoints(spec: dict):
 
 
 def check_auth(client: httpx.Client, base: str, endpoints):
-    """Call every GET/POST endpoint WITHOUT a token. Status 200 = open to everyone."""
+    """Call every GET/POST endpoint WITHOUT a token. Status 200 = open to everyone.
+    The body of open endpoints is kept, because that is exactly what an attacker would see."""
     results = []
     for path, method in endpoints:
         if method == "GET":
@@ -41,8 +49,9 @@ def check_auth(client: httpx.Client, base: str, endpoints):
             r = client.post(base + path, json={})
         else:
             continue
+        is_open = r.status_code == 200
         results.append({"endpoint": f"{method} {path}", "status": r.status_code,
-                        "open": r.status_code == 200})
+                        "open": is_open, "body": r.text if is_open else ""})
     return results
 
 
@@ -74,3 +83,23 @@ def check_methods(client: httpx.Client, base: str, endpoints):
             if r.status_code not in SAFE_STATUS:
                 flagged.append(f"{bad} {path} answered {r.status_code}")
     return flagged
+
+
+def discover_shadow(client: httpx.Client, base: str, endpoints):
+    """Shadow endpoints = reachable paths that are NOT in the OpenAPI spec.
+    Returns a list of {"path", "status", "body"}."""
+    documented = {p for p, _ in endpoints} | SKIP_PATHS
+
+    # Soft-404 guard: if a made-up path answers 200, the server says "yes" to everything
+    # and probing would produce false alarms, so we skip.
+    if client.get(base + "/zz-not-a-real-path-9x7").status_code == 200:
+        return []
+
+    found = []
+    for path in COMMON_PATHS:
+        if path in documented:
+            continue
+        r = client.get(base + path)
+        if r.status_code == 200:
+            found.append({"path": path, "status": r.status_code, "body": r.text})
+    return found

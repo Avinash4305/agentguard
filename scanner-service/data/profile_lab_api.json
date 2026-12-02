@@ -5,6 +5,7 @@
   "cors_misconfigured": true,
   "missing_headers": 3,
   "pii_found": [
+    "card",
     "email",
     "phone"
   ],
@@ -12,10 +13,18 @@
   "anomaly_score": 0.72,
   "api_risk": 0.95,
   "source": "scan",
-  "scanned_at": "2026-12-02T06:11:14+00:00",
+  "scanned_at": "2026-12-02T08:38:43+00:00",
+  "shadow_endpoints": [
+    "/admin/config"
+  ],
   "findings": [
+    "PII (email, 3 found) exposed without authentication: GET /users",
+    "PII (phone, 3 found) exposed without authentication: GET /users",
+    "PII (card, 1 found) exposed without authentication: GET /admin/config",
+    "Secret (stripe_key) exposed without authentication: GET /admin/config",
     "No authentication required: GET /users",
     "No authentication required: POST /upload",
+    "Undocumented (shadow) endpoint reachable: GET /admin/config",
     "API served over plain HTTP",
     "CORS allows untrusted origin (Access-Control-Allow-Origin: *)",
     "Missing security headers: x-frame-options, strict-transport-security, content-security-policy"
