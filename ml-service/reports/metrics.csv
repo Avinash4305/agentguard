@@ -1,0 +1,5 @@
+model,accuracy,macro_f1,recall_HIGH,recall_CRITICAL,unsafe_caught,unsafe_missed,within_one_level
+Gradient Boosting (ours),0.851,0.853,0.866,0.809,0.957,0.043,1.0
+Random Forest,0.849,0.852,0.855,0.809,0.952,0.048,1.0
+Baseline A: simple if/else rules,0.517,0.44,0.712,0.057,0.784,0.216,0.949
+"Baseline B: formula (teacher, upper bound)",0.876,0.879,0.866,0.881,0.963,0.037,1.0
