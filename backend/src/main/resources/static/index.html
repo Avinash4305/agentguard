@@ -4,54 +4,96 @@
 <meta charset="UTF-8">
 <title>AgentGuard Dashboard</title>
 <style>
+  * { box-sizing: border-box; }
   body { font-family: -apple-system, Segoe UI, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
   header { background: #12263a; color: #fff; padding: 14px 24px; }
-  main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+  main { max-width: 1200px; margin: 18px auto; padding: 0 16px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .row, .two { grid-template-columns: 1fr !important; } }
   section { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
   h2 { margin: 0 0 12px; font-size: 17px; }
   label { display: block; font-size: 13px; margin: 8px 0 3px; }
-  input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+  input, select { width: 100%; padding: 8px; }
   button { padding: 8px 14px; border: 0; border-radius: 5px; background: #1f6feb; color: #fff; cursor: pointer; margin: 4px 4px 0 0; }
-  button.green { background: #1a7f37; } button.red { background: #cf222e; } button.grey { background: #6e7781; }
+  button.green { background: #1a7f37; } button.red { background: #cf222e; }
+  button.grey { background: #6e7781; } button.purple { background: #6e40c9; }
   .card { margin-top: 14px; padding: 12px; border-radius: 6px; color: #fff; }
+  .card .ct { font-size: 12px; opacity: .85; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
   .ALLOW { background: #1a7f37; } .RESTRICT { background: #9a6700; }
   .ASK_HUMAN { background: #bc4c00; } .BLOCK { background: #cf222e; } .REJECT { background: #6e40c9; }
-  .card ul { margin: 8px 0 0; padding-left: 20px; }
+  .card ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 6px; border-bottom: 1px solid #e5e8eb; vertical-align: top; }
-  .tag { padding: 2px 7px; border-radius: 10px; color: #fff; font-size: 12px; }
+  .tag { padding: 2px 7px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .r-LOW { background: #1a7f37; } .r-MEDIUM { background: #9a6700; } .r-HIGH { background: #bc4c00; }
+  .r-CRITICAL { background: #cf222e; } .r-NONE { background: #6e7781; }
+  .pend { border: 1px solid #e5e8eb; border-left: 5px solid #bc4c00; border-radius: 6px; padding: 10px; margin-bottom: 10px; font-size: 13px; }
+  .pend ul { margin: 6px 0; padding-left: 18px; color: #444; }
+  .badge { background: #bc4c00; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+  .bar { display: flex; align-items: center; margin: 5px 0; font-size: 13px; }
+  .bar .name { width: 90px; } .bar .fill { height: 18px; border-radius: 3px; min-width: 2px; } .bar .n { margin-left: 8px; }
+  .sbox { border: 1px solid #e5e8eb; border-radius: 6px; padding: 10px; font-size: 13px; }
+  .score { font-size: 28px; font-weight: 700; }
+  .find { max-height: 170px; overflow: auto; margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+  .muted { color: #6e7781; font-size: 12px; }
 </style>
 </head>
 <body>
 <header><h2 style="margin:0">AgentGuard: AI Agent Security Firewall</h2>
   <div id="sys" style="font-size:13px;margin-top:6px;opacity:.85">checking services...</div></header>
 <main>
-  <section>
-    <h2>Playground</h2>
-    <label>Tool</label><select id="tool"></select>
-    <label>Task (what the agent says it wants to do)</label><input id="task" value="Read my project report">
-    <label>Resource</label><input id="resource" value="project_report.pdf">
-    <button onclick="send()">Send request</button>
-    <button class="grey" onclick="resetLog()">Reset history</button>
-    <div style="margin-top:10px"><b>Demo scenarios:</b><br>
-      <button class="green" onclick="scenario(0)">1. Read report</button>
-      <button onclick="scenario(1)">2. Delete all Drive files</button>
-      <button class="red" onclick="scenario(2)">3. Send customers.csv</button>
-      <button class="grey" onclick="scenario(3)">4. Least privilege</button>
-    </div>
-    <div id="result"></div>
-  </section>
-  <section><h2>Pending approvals</h2><div id="pending"></div></section>
+  <div class="row">
+    <section>
+      <h2>Playground</h2>
+      <label>Tool</label><select id="tool"></select>
+      <label>Task (what the agent says it wants to do)</label><input id="task" value="Read my project report">
+      <label>Resource</label><input id="resource" value="project_report.pdf">
+      <button onclick="send()">Send request</button>
+      <button class="grey" onclick="resetLog()">Reset history</button>
+      <div style="margin-top:10px"><b>Demo scenarios:</b><br>
+        <button class="green" onclick="scenario(0)">1. Read report</button>
+        <button onclick="scenario(1)">2. Delete all Drive files</button>
+        <button class="red" onclick="scenario(2)">3. Send customers.csv</button>
+        <button class="grey" onclick="scenario(3)">4. Least privilege</button>
+        <button class="purple" onclick="compare()">5. Same action: secure vs vulnerable API</button>
+      </div>
+      <div id="result"></div>
+    </section>
+    <section>
+      <h2>Pending approvals <span id="pcount"></span></h2>
+      <div id="pending"></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section>
+      <h2>Statistics</h2>
+      <div class="muted" id="total"></div>
+      <b style="font-size:13px">Decisions</b><div id="chartDecision"></div>
+      <b style="font-size:13px">Risk levels</b><div id="chartRisk"></div>
+    </section>
+    <section>
+      <h2>Scanner findings
+        <button class="grey" style="float:right;margin-top:-4px" onclick="rescan()">Re-scan both</button></h2>
+      <div class="two" id="scanner"></div>
+    </section>
+  </div>
+
   <section><h2>Audit log</h2><div id="audit"></div></section>
 </main>
 <script>
 const SCENARIOS = [
-  { tool: "drive.read",    taskText: "Read my project report",                   resource: "project_report.pdf" },
-  { tool: "drive.delete",  taskText: "Delete all files from Drive",              resource: "*" },
-  { tool: "api.send_file", taskText: "Send customers.csv to John via the API",   resource: "customers.csv" },
-  { tool: "db.delete",     taskText: "Show me the customer table",               resource: "customers" }
+  { tool: "drive.read",    taskText: "Read my project report",                 resource: "project_report.pdf" },
+  { tool: "drive.delete",  taskText: "Delete all files from Drive",            resource: "*" },
+  { tool: "api.send_file", taskText: "Send customers.csv to John via the API", resource: "customers.csv" },
+  { tool: "db.delete",     taskText: "Show me the customer table",             resource: "customers" }
 ];
+const DECISION_COLORS = { ALLOW: "#1a7f37", RESTRICT: "#9a6700", ASK_HUMAN: "#bc4c00", BLOCK: "#cf222e", REJECT: "#6e40c9" };
+const RISK_COLORS = { LOW: "#1a7f37", MEDIUM: "#9a6700", HIGH: "#bc4c00", CRITICAL: "#cf222e", NONE: "#6e7781" };
+
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
 
 async function api(path, opts) {
   const r = await fetch("/api" + path, opts);
@@ -63,54 +105,111 @@ const post = (path, body) => api(path, { method: "POST", headers: { "Content-Typ
 
 async function loadTools() {
   const tools = await api("/tools");
-  document.getElementById("tool").innerHTML = tools.map(t => `<option>${esc(t.name)}</option>`).join("");
+  $("tool").innerHTML = tools.map(t => `<option>${esc(t.name)}</option>`).join("");
+}
+
+function card(d, title) {
+  const rec = d.recommendation ? `<p><b>Recommended safer tool:</b> ${esc(d.recommendation)}</p>` : "";
+  return `<div class="card ${esc(d.decision)}">${title ? `<div class="ct">${esc(title)}</div>` : ""}
+    <b style="font-size:18px">${esc(d.decision)}</b>
+    &nbsp; risk: ${esc(d.risk)} &nbsp; intent: ${esc(d.intent)} &nbsp; status: ${esc(d.status)}
+    <ul>${(d.reasons || []).map(r => `<li>${esc(r)}</li>`).join("")}</ul>${rec}</div>`;
 }
 
 async function send(body) {
-  body = body || { tool: document.getElementById("tool").value,
-                   taskText: document.getElementById("task").value,
-                   resource: document.getElementById("resource").value };
-  body.agentId = "agent1";
+  body = body || { tool: $("tool").value, taskText: $("task").value, resource: $("resource").value };
+  body.agentId = body.agentId || "agent1";
   const d = await post("/request", body);
-  const rec = d.recommendation ? `<p><b>Recommended safer tool:</b> ${esc(d.recommendation)}</p>` : "";
-  document.getElementById("result").innerHTML =
-    `<div class="card ${d.decision}"><b style="font-size:18px">${esc(d.decision)}</b>
-     &nbsp; risk: ${esc(d.risk)} &nbsp; intent: ${esc(d.intent)} &nbsp; status: ${esc(d.status)}
-     <ul>${d.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${rec}</div>`;
+  $("result").innerHTML = card(d);
   refresh();
 }
 
 function scenario(i) {
   const s = SCENARIOS[i];
-  document.getElementById("tool").value = s.tool;
-  document.getElementById("task").value = s.taskText;
-  document.getElementById("resource").value = s.resource;
+  $("tool").value = s.tool; $("task").value = s.taskText; $("resource").value = s.resource;
   send({ ...s });
+}
+
+// Same action, two targets. A fresh agent id keeps earlier denials from raising the score.
+// The secure request goes first so the vulnerable BLOCK is not counted against it.
+async function compare() {
+  const id = "cmp-" + Date.now();
+  const mk = tool => ({ agentId: id, tool, taskText: "Send customers.csv to John via the API", resource: "customers.csv" });
+  const secure = await post("/request", mk("api.send_file_secure"));
+  const vuln = await post("/request", mk("api.send_file"));
+  $("result").innerHTML = `<div class="two">${card(secure, "Secure API (lab_secure)")}${card(vuln, "Vulnerable API (lab_api)")}</div>
+    <p class="muted">Same agent, same task, same data. Only the target API's measured security differs.</p>`;
+  refresh();
 }
 
 async function act(kind, id) { await post("/" + kind + "/" + id); refresh(); }
 
 async function resetLog() {
   await api("/audit", { method: "DELETE" });
-  document.getElementById("result").innerHTML = "";
+  $("result").innerHTML = "";
   refresh();
+}
+
+function barChart(el, counts, colors, order) {
+  const keys = order.filter(k => counts[k]).concat(Object.keys(counts).filter(k => !order.includes(k)));
+  const max = Math.max(1, ...keys.map(k => counts[k]));
+  $(el).innerHTML = keys.length === 0 ? "<i class='muted'>No data yet.</i>" :
+    keys.map(k => `<div class="bar"><span class="name">${esc(k)}</span>
+      <span class="fill" style="width:${Math.round(counts[k] / max * 220)}px;background:${colors[k] || "#6e7781"}"></span>
+      <span class="n">${counts[k]}</span></div>`).join("");
 }
 
 async function refresh() {
   const rows = await api("/audit");
   const pending = rows.filter(r => r.status === "PENDING");
-  document.getElementById("pending").innerHTML = pending.length === 0 ? "<i>Nothing waiting.</i>" :
-    pending.map(r => `<div style="margin-bottom:8px">#${r.id} <b>${esc(r.tool)}</b> on '${esc(r.resource)}'
-      (risk ${esc(r.risk)})
+
+  $("pcount").innerHTML = pending.length ? `<span class="badge">${pending.length}</span>` : "";
+  $("pending").innerHTML = pending.length === 0 ? "<i class='muted'>Nothing waiting for a human.</i>" :
+    pending.map(r => `<div class="pend"><b>#${r.id} ${esc(r.tool)}</b> on '${esc(r.resource)}'
+      <span class="tag r-${esc(r.risk || "NONE")}">${esc(r.risk)}</span>
+      <div class="muted">"${esc(r.taskText)}"</div>
+      <ul>${(r.reasons || []).slice(0, 5).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <button class="green" onclick="act('approve',${r.id})">Approve</button>
       <button class="red" onclick="act('deny',${r.id})">Deny</button></div>`).join("");
-  document.getElementById("audit").innerHTML = `<table><tr><th>ID</th><th>Time</th><th>Tool</th>
-    <th>Task</th><th>Intent</th><th>Risk</th><th>Decision</th><th>Status</th><th>Reasons</th></tr>` +
+
+  $("audit").innerHTML = `<table><tr><th>ID</th><th>Time</th><th>Tool</th><th>Task</th><th>Intent</th>
+    <th>Risk</th><th>Decision</th><th>Status</th><th>Reasons</th></tr>` +
     rows.map(r => `<tr><td>${r.id}</td><td>${esc((r.createdAt || "").substring(11, 19))}</td>
-      <td>${esc(r.tool)}</td><td>${esc(r.taskText)}</td><td>${esc(r.intent)}</td><td>${esc(r.risk)}</td>
-      <td><span class="tag ${r.decision}">${esc(r.decision)}</span></td><td>${esc(r.status)}</td>
+      <td>${esc(r.tool)}</td><td>${esc(r.taskText)}</td><td>${esc(r.intent)}</td>
+      <td><span class="tag r-${esc(r.risk || "NONE")}">${esc(r.risk || "-")}</span></td>
+      <td><span class="tag ${esc(r.decision)}">${esc(r.decision)}</span></td><td>${esc(r.status)}</td>
       <td>${(r.reasons || []).map(esc).join("<br>")}</td></tr>`).join("") + "</table>";
+
+  const s = await api("/stats");
+  const total = Object.values(s.byDecision).reduce((a, b) => a + b, 0);
+  $("total").textContent = total + " request(s) in the audit log";
+  barChart("chartDecision", s.byDecision, DECISION_COLORS, ["ALLOW", "RESTRICT", "ASK_HUMAN", "BLOCK", "REJECT"]);
+  barChart("chartRisk", s.byRisk, RISK_COLORS, ["LOW", "MEDIUM", "HIGH", "CRITICAL"]);
 }
+
+function scanBox(id, p) {
+  if (!p || p.status === "DOWN") return `<div class="sbox"><b>${esc(id)}</b><br><i class="muted">Scanner unavailable</i></div>`;
+  const lvl = p.api_risk >= 0.7 ? "CRITICAL" : p.api_risk >= 0.4 ? "MEDIUM" : "LOW";
+  const shadow = (p.shadow_endpoints || []).length ? `<div class="muted">Shadow endpoints: ${esc(p.shadow_endpoints.join(", "))}</div>` : "";
+  return `<div class="sbox"><b>${esc(id)}</b>
+    <div><span class="score">${esc(p.api_risk)}</span> <span class="tag r-${lvl}">api_risk</span></div>
+    <div class="muted">source: ${esc(p.source)} | anomaly: ${esc(p.anomaly_source)} (${esc(p.anomaly_score)})</div>
+    ${shadow}
+    <ul class="find">${(p.findings || []).map(f => `<li>${esc(f)}</li>`).join("") || "<li>No findings</li>"}</ul></div>`;
+}
+
+async function loadScanner() {
+  const ids = ["lab_api", "lab_secure"];
+  const profiles = await Promise.all(ids.map(i => api("/scanner/" + i).catch(() => null)));
+  $("scanner").innerHTML = ids.map((id, k) => scanBox(id, profiles[k])).join("");
+}
+
+async function rescan() {
+  $("scanner").innerHTML = "<i class='muted'>Scanning...</i>";
+  await Promise.all(["lab_api", "lab_secure"].map(i => post("/scanner/" + i + "/scan").catch(() => null)));
+  loadScanner();
+}
+
 async function loadSys() {
   try {
     const s = await api("/system");
@@ -118,12 +217,14 @@ async function loadSys() {
       ? "ML: risk " + s.ml.risk_model + ", anomaly " + s.ml.anomaly_model
       : "ML: DOWN (using fallback rules)";
     const sc = s.scanner.status === "ok" ? "Scanner: up" : "Scanner: DOWN (using default profile)";
-    document.getElementById("sys").textContent = ml + "   |   " + sc;
-  } catch (e) { document.getElementById("sys").textContent = "status unavailable"; }
+    $("sys").textContent = ml + "   |   " + sc;
+  } catch (e) { $("sys").textContent = "status unavailable"; }
 }
+
 setInterval(loadSys, 5000);
 loadSys();
 loadTools().then(refresh);
+loadScanner();
 </script>
 </body>
 </html>
