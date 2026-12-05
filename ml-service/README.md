@@ -28,3 +28,12 @@ python training/data_gen.py
 - top_factors: occlusion method. Each feature is replaced by a harmless value, and the features
   causing the largest drop in expected risk are reported.
 - If artifacts/risk_model.pkl is missing, /predict-risk falls back to the reference formula.
+------------------------------------------------------------------------------------------------------
+## Day 4 additions
+- app/anomaly.py + training/train_anomaly.py: Isolation Forest trained on NORMAL lab-API responses
+  (inputs: status, log response size, field count, PII count), plus a range check for values far
+  outside normal traffic. Final score is the higher of the two. Score 0-1, above 0.5 means more
+  unusual than anything seen in normal traffic.
+- POST /anomaly-score  body {"responses":[{status,response_size,field_count,latency_ms,pii_count},...]}
+  returns {"scores":[...], "max_score": x}
+- Train: python -m training.train_anomaly   (needs data/response_features*.csv copied from scanner-service)
