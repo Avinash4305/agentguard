@@ -1,11 +1,13 @@
+"""Runs all checks and builds the profile JSON defined in docs/CONTRACTS.md."""
 from datetime import datetime, timezone
 
 import httpx
 
-from . import checks, detectors
+from . import checks, detectors, ml_client
 
-# DAY 4: replaced by Member 2's anomaly model.
+# Used only when the ML service is unreachable or answers badly.
 PLACEHOLDER_ANOMALY = 0.72
+ANOMALY_FLAG = 0.5          # above this = more unusual than anything in the normal training data
 
 
 def compute_api_risk(no_auth, no_https, cors, missing_headers, pii, secrets, anomaly) -> float:
@@ -42,6 +44,23 @@ def run_scan(api_id: str, base_url: str) -> dict:
             secrets[value] = kind
             findings.append(f"Secret ({kind}) exposed without authentication: {name}")
 
+    # --- anomaly detection: score every response seen during this scan ---
+    seen = [(a["endpoint"], a["features"]) for a in auth]
+    seen += [(f"GET {s['path']}", s["features"]) for s in shadow]
+    result = ml_client.anomaly_scores([feats for _, feats in seen])
+
+    if result is not None:
+        scores, anomaly = result
+        anomaly_source = "model"
+        anomaly_by_endpoint = {name: s for (name, _), s in zip(seen, scores)}
+        for name, s in anomaly_by_endpoint.items():
+            if s > ANOMALY_FLAG:
+                findings.append(f"Unusual response behaviour (anomaly score {s}): {name}")
+    else:
+        anomaly = PLACEHOLDER_ANOMALY
+        anomaly_source = "placeholder"
+        anomaly_by_endpoint = {}
+
     # --- other findings ---
     for ep in open_eps:
         findings.append(f"No authentication required: {ep}")
@@ -56,7 +75,6 @@ def run_scan(api_id: str, base_url: str) -> dict:
     findings += [f"Risky method accepted: {m}" for m in bad_methods]
 
     pii_list = sorted(pii_types)
-    anomaly = PLACEHOLDER_ANOMALY
 
     return {
         "api_id": api_id,
@@ -73,6 +91,8 @@ def run_scan(api_id: str, base_url: str) -> dict:
             pii=1 if pii_list else 0, secrets=1 if secrets else 0, anomaly=anomaly),
         # Extra fields. The backend ignores unknown fields, so these are safe.
         "source": "scan",
+        "anomaly_source": anomaly_source,
+        "anomaly_by_endpoint": anomaly_by_endpoint,
         "scanned_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "shadow_endpoints": [s["path"] for s in shadow],
         "findings": findings,
@@ -86,5 +106,6 @@ def stub_profile(api_id: str) -> dict:
         "cors_misconfigured": True, "missing_headers": 3,
         "pii_found": ["email", "phone"], "secrets_found": 1,
         "anomaly_score": 0.72, "api_risk": 0.81,
-        "source": "stub", "findings": ["Stub profile: no real scan available"],
+        "source": "stub", "anomaly_source": "placeholder",
+        "findings": ["Stub profile: no real scan available"],
     }

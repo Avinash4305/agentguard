@@ -51,7 +51,7 @@ def scan_text(text: str) -> dict:
     cards = 0
     for m in CARD.finditer(text):
         digits = re.sub(r"\D", "", m.group())
-        if 13 <= len(digits) <= 19 and luhn_ok(digits):
+        if 13 <= len(digits) <= 19 and len(set(digits)) > 1 and luhn_ok(digits):
             cards += 1
     if cards:
         pii["card"] = cards
