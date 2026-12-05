@@ -1,5 +1,6 @@
 """Individual security checks. Each one tests a single thing and returns plain data."""
 import httpx
+from . import features
 
 REQUIRED_HEADERS = [
     "x-content-type-options",
@@ -40,7 +41,8 @@ def list_endpoints(spec: dict):
 
 def check_auth(client: httpx.Client, base: str, endpoints):
     """Call every GET/POST endpoint WITHOUT a token. Status 200 = open to everyone.
-    The body of open endpoints is kept, because that is exactly what an attacker would see."""
+    The body of open endpoints is kept, because that is exactly what an attacker would see.
+    The feature row of every response (open or not) is kept for the anomaly model."""
     results = []
     for path, method in endpoints:
         if method == "GET":
@@ -51,7 +53,8 @@ def check_auth(client: httpx.Client, base: str, endpoints):
             continue
         is_open = r.status_code == 200
         results.append({"endpoint": f"{method} {path}", "status": r.status_code,
-                        "open": is_open, "body": r.text if is_open else ""})
+                        "open": is_open, "body": r.text if is_open else "",
+                        "features": features.describe(r)})
     return results
 
 
@@ -87,7 +90,7 @@ def check_methods(client: httpx.Client, base: str, endpoints):
 
 def discover_shadow(client: httpx.Client, base: str, endpoints):
     """Shadow endpoints = reachable paths that are NOT in the OpenAPI spec.
-    Returns a list of {"path", "status", "body"}."""
+    Returns a list of {"path", "status", "body", "features"}."""
     documented = {p for p, _ in endpoints} | SKIP_PATHS
 
     # Soft-404 guard: if a made-up path answers 200, the server says "yes" to everything
@@ -101,5 +104,6 @@ def discover_shadow(client: httpx.Client, base: str, endpoints):
             continue
         r = client.get(base + path)
         if r.status_code == 200:
-            found.append({"path": path, "status": r.status_code, "body": r.text})
+            found.append({"path": path, "status": r.status_code, "body": r.text,
+                          "features": features.describe(r)})
     return found
