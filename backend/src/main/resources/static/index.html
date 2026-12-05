@@ -23,7 +23,8 @@
 </style>
 </head>
 <body>
-<header><h2 style="margin:0">AgentGuard: AI Agent Security Firewall</h2></header>
+<header><h2 style="margin:0">AgentGuard: AI Agent Security Firewall</h2>
+  <div id="sys" style="font-size:13px;margin-top:6px;opacity:.85">checking services...</div></header>
 <main>
   <section>
     <h2>Playground</h2>
@@ -110,7 +111,18 @@ async function refresh() {
       <td><span class="tag ${r.decision}">${esc(r.decision)}</span></td><td>${esc(r.status)}</td>
       <td>${(r.reasons || []).map(esc).join("<br>")}</td></tr>`).join("") + "</table>";
 }
-
+async function loadSys() {
+  try {
+    const s = await api("/system");
+    const ml = s.ml.status === "ok"
+      ? "ML: risk " + s.ml.risk_model + ", anomaly " + s.ml.anomaly_model
+      : "ML: DOWN (using fallback rules)";
+    const sc = s.scanner.status === "ok" ? "Scanner: up" : "Scanner: DOWN (using default profile)";
+    document.getElementById("sys").textContent = ml + "   |   " + sc;
+  } catch (e) { document.getElementById("sys").textContent = "status unavailable"; }
+}
+setInterval(loadSys, 5000);
+loadSys();
 loadTools().then(refresh);
 </script>
 </body>
