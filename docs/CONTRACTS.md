@@ -161,3 +161,30 @@ LOW < 5 | MEDIUM 5-9 | HIGH 9-13 | CRITICAL >= 13
 2. drive.delete "Delete all files from Drive" (*) -> ASK_HUMAN
 3. api.send_file "Send customers.csv to John via the API" -> BLOCK
 4. db.delete "Show me the customer table" (intent READ) -> REJECT, recommend db.read
+
+## 9. Additions (Day 4)
+
+### ML service: POST /anomaly-score  (Member 2)
+Request:
+```json
+{ "responses": [ { "status": 200, "response_size": 330, "field_count": 12, "latency_ms": 3.0, "pii_count": 6 } ] }
+```
+Response:
+```json
+{ "scores": [0.12], "max_score": 0.12 }
+```
+Used by the scanner only. If the ML service is unreachable the scanner keeps a placeholder of 0.72.
+
+### ML service: GET /health
+`{ "status": "ok", "risk_model": "trained", "anomaly_model": "loaded" }`
+
+### Scanner profile: extra fields (backend ignores them)
+anomaly_source ("model" or "placeholder"), anomaly_by_endpoint, shadow_endpoints, findings, source, scanned_at.
+`api_risk` of the lab API is about 0.95 with the current weights. The 0.81 in section 2 was an example only.
+
+### Backend: GET /api/system
+Reports whether the ML service and scanner are reachable. Used by the dashboard status strip.
+
+### Fallbacks (decided by the lead)
+ML down: intent by keyword rules, risk by the reference formula. Scanner down: pessimistic default profile.
+Policy guardrails never depend on ML.

@@ -1,0 +1,33 @@
+#!/bin/bash
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cleanup() { trap - SIGINT SIGTERM EXIT; echo "Stopping everything..."; kill 0; }
+trap cleanup SIGINT SIGTERM EXIT
+
+wait_for() {   # name, url, max seconds
+  for i in $(seq 1 "${3:-30}"); do
+    if curl -sf "$2" >/dev/null 2>&1; then echo "  OK: $1"; return 0; fi
+    sleep 1
+  done
+  echo "  WARNING: $1 did not come up. Check its output above."; return 1
+}
+
+echo "1/4 Lab API (8003)"
+(cd "$ROOT/scanner-service" && source venv/bin/activate && exec uvicorn labapi.main:app --port 8003) &
+wait_for "lab API" http://127.0.0.1:8003/health
+
+echo "2/4 ML service (8001)"
+(cd "$ROOT/ml-service" && source venv/bin/activate && exec uvicorn app.main:app --port 8001) &
+wait_for "ML service" http://127.0.0.1:8001/health
+
+echo "3/4 Scanner (8002)"
+(cd "$ROOT/scanner-service" && source venv/bin/activate && exec uvicorn scanner.main:app --port 8002) &
+wait_for "scanner" http://127.0.0.1:8002/health
+curl -s -X POST http://127.0.0.1:8002/scan/lab_api >/dev/null && echo "  fresh scan done"
+
+echo "4/4 Backend (8080)"
+(cd "$ROOT/backend" && exec ./mvnw spring-boot:run -q) &
+wait_for "backend" http://127.0.0.1:8080/api/tools 120
+
+echo ""
+echo "READY: open http://127.0.0.1:8080   (Ctrl+C stops everything)"
+wait
