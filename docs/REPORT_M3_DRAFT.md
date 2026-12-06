@@ -27,7 +27,8 @@ A higher score indicates greater detected security risk, while a lower score ind
 
 The scanner also records individual findings to explain the identified weaknesses.
 
-The formula is api_risk = 0.30*no_auth + 0.10*no_https + 0.15*cors + 0.10*(missing_headers/5) + 0.20*pii + 0.10*secrets + 0.05*anomaly.
+The result is a JSON profile read by the AgentGuard backend:
+api_risk = 0.30*no_auth + 0.10*no_https + 0.15*cors + 0.10*(missing_headers/5)
 
 ## 5.4 Scanner Testing and Validation
 
@@ -44,11 +45,11 @@ The end-to-end testing verifies whether the scanner correctly identifies vulnera
 
 | Metric | Vulnerable API | Secure API |
 |---|---|---|
-| Authentication required | False| True |
+| Authentication required | False | True |
 | HTTPS | False | False |
 | CORS misconfigured | True | False |
 | Missing headers | 3 | 0 |
-| PII detected | ['email', 'phone'] | [] |
+| PII detected | ['email', 'phone']  | [] |
 | Secrets detected | 1 | 0 |
 | Shadow endpoints | ['/admin/config'] | [] |
 | Anomaly score | 0.5 | 0.5 |
@@ -98,7 +99,6 @@ The tests verify:
 
 This testing helps prevent integration problems between the Python scanner and Java backend.
 
-# Screenshots
 ![Vulnerable API documentation](screenshots/01_lab_docs.png)
 ![Exposed user information](screenshots/02_lab_users_leak.png)
 ![Vulnerable API scan](screenshots/03_scan_vulnerable.png)
@@ -106,5 +106,5 @@ This testing helps prevent integration problems between the Python scanner and J
 ![Secure API scan results](screenshots/04_scan_secure.png)
 ![Successful test execution](screenshots/05_tests_pass.png)
 ![Precision and recall results](screenshots/06_detector_table.png)
-![Detector Table Preview](screenshots/06b_detector_table_preview.png)
 ![Detector Table](screenshots/06b_detector_table.png)
+![Detector Table Preview](screenshots/06b_detector_table_preview.png)
