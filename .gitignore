@@ -47,3 +47,6 @@ backend/data/
 # Eclipse workspace (never inside the repo)
 .metadata/
 RemoteSystemsTempFiles/
+
+# IntelliJ
+scanner-service/data/profile_*.json

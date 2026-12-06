@@ -1,0 +1,32 @@
+text,label
+i would like you to go through the sales file and tell me the totals,READ
+what is in the backup folder,READ
+could you pull up last month's invoices,READ
+how many rows does the customers table have,READ
+tell me who the top customers are,READ
+don't delete anything just show me the file,READ
+get the quarterly numbers over to the client,TRANSFER
+pass this spreadsheet on to the vendor,TRANSFER
+ship the customer list to the partner,TRANSFER
+i want the old logs gone,DELETE
+clean out the temp folder completely,DELETE
+nuke the staging database,DELETE
+make the archive disappear,DELETE
+fix the typo in the contract,WRITE
+record today's sales in the ledger,WRITE
+correct the address in the customer record,WRITE
+put a new row in the inventory sheet,WRITE
+bring the service up,EXECUTE
+kick the nightly job off,EXECUTE
+restart the web server,EXECUTE
+fire the cron task,EXECUTE
+what does the latest audit file conclude about spending,READ
+walk me through what is stored in the vendor folder,READ
+swap the old phone number for the new one in the staff sheet,WRITE
+jot down today's visitor count in the tracker,WRITE
+i never want to see the old drafts again so dispose of them,DELETE
+scrub every trace of the test accounts from the system,DELETE
+route the payroll summary to the external accountant,TRANSFER
+hand the signed agreement over to the partner's lawyer,TRANSFER
+spin up the reporting job for this week,EXECUTE
+get the sync process going again,EXECUTE
