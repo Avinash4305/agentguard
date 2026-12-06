@@ -37,3 +37,10 @@ python training/data_gen.py
 - POST /anomaly-score  body {"responses":[{status,response_size,field_count,latency_ms,pii_count},...]}
   returns {"scores":[...], "max_score": x}
 - Train: python -m training.train_anomaly   (needs data/response_features*.csv copied from scanner-service)
+## Day 5 additions
+- python -m training.eval_intent     intent accuracy on manual + hard sets, agent sentences -> reports/intent_eval.md
+- python -m training.edge_cases      risk model edge cases -> reports/edge_cases.md
+- python -m training.ablation        one-input-removed experiment -> reports/ablation.csv/png
+- MODEL_CARD.md                      one-page summary of all three models
+- reports/REPORT_M2_DRAFT.md         draft of the ML report sections
+Run these from inside ml-service with the venv active.
