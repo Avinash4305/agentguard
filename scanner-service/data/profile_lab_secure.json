@@ -1,0 +1,23 @@
+{
+  "api_id": "lab_secure",
+  "auth_required": true,
+  "https": false,
+  "cors_misconfigured": false,
+  "missing_headers": 0,
+  "pii_found": [],
+  "secrets_found": 0,
+  "anomaly_score": 0.5,
+  "api_risk": 0.12,
+  "source": "scan",
+  "anomaly_source": "model",
+  "anomaly_by_endpoint": {
+    "GET /users": 0.5,
+    "GET /orders": 0.5,
+    "POST /upload": 0.5
+  },
+  "scanned_at": "2026-12-06T06:45:42+00:00",
+  "shadow_endpoints": [],
+  "findings": [
+    "API served over plain HTTP"
+  ]
+}

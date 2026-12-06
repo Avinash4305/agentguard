@@ -20,9 +20,27 @@ Owner key: LEAD = backend/dashboard, M2 = ML, M3 = scanner/docs
 - Risk model: synthetic data and formula, Gradient Boosting, explanations (occlusion)
 - Anomaly model: Isolation Forest, calibration
 ### 5.3 API scanner (M3)
-- Checks: auth, HTTPS, headers, CORS, methods, PII and secrets, shadow endpoints, anomaly
-- api_risk formula and weights
-- Lab API: planted flaws table
+| Metric | Vulnerable API | Secure API |
+|---|---|---|
+| Authentication required | False| True |
+| HTTPS | False | False |
+| CORS misconfigured | True | False |
+| Missing headers | 3 | 0 |
+| PII detected | ['email', 'phone'] | [] |
+| Secrets detected | 1 | 0 |
+| Shadow endpoints | ['/admin/config'] | [] |
+| Anomaly score | 0.5 | 0.5 |
+| API risk score | 0.94 | 0.12 |
+
+The formula as follows
+api_risk = 0.30*no_auth + 0.10*no_https + 0.15*cors + 0.10*(missing_headers/5) + 0.20*pii + 0.10*secrets + 0.05*anomaly.
+
+| Detector | Precision | Recall |
+|---|---|---|
+| Email | 1.00 | 0.75 |
+| Phone | 0.80 | 0.80 |
+| Card | 1.00 | 1.00 |
+| Secret | 1.00 | 0.86 |
 ## 6. Implementation Details (all)
 - Technologies, repo structure, Mac/Windows setup, Git workflow
 ## 7. Results and Evaluation

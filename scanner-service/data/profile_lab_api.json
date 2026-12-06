@@ -19,7 +19,7 @@
     "POST /upload": 0.0,
     "GET /admin/config": 0.0
   },
-  "scanned_at": "2026-12-05T13:41:51+00:00",
+  "scanned_at": "2026-12-06T06:45:41+00:00",
   "shadow_endpoints": [
     "/admin/config"
   ],
