@@ -11,7 +11,7 @@ from .profile import run_scan, stub_profile
 BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 
-TARGETS = {"lab_api": "http://127.0.0.1:8003"}
+TARGETS = {"lab_api": "http://127.0.0.1:8003", "lab_secure": "http://127.0.0.1:8004"}
 ALLOWED_HOSTS = {"127.0.0.1", "localhost"}      # safety: we only ever scan our own machine
 PROFILES: dict = {}
 
