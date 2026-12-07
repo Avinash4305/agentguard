@@ -17,6 +17,7 @@ public class ToolRegistry {
         add(new ToolDefinition("db.read",        "READ",     1, 1, 0, null));
         add(new ToolDefinition("db.delete",      "DELETE",   3, 3, 0, null));
         add(new ToolDefinition("api.send_file",  "TRANSFER", 2, 2, 1, "lab_api"));
+        add(new ToolDefinition("api.send_file_secure", "TRANSFER", 2, 2, 1, "lab_secure"));
     }
 
     private void add(ToolDefinition t) {

@@ -125,6 +125,7 @@ status: EXECUTED, PENDING, APPROVED, DENIED, BLOCKED, REJECTED
 | db.read | READ | 1 | 1 | 0 | none |
 | db.delete | DELETE | 3 | 3 | 0 | none |
 | api.send_file | TRANSFER | 2 | 2 | 1 | lab_api |
+| api.send_file_secure | TRANSFER | 2 | 2 | 1 | lab_secure |
 
 ## 5. Data sensitivity labels
 
@@ -174,6 +175,15 @@ Response:
 { "scores": [0.12], "max_score": 0.12 }
 ```
 Used by the scanner only. If the ML service is unreachable the scanner keeps a placeholder of 0.72.
+
+### Backend: dashboard endpoints (Day 5)
+GET  /api/scanner/{api_id}        full scanner profile, including findings (503 if scanner is down)
+POST /api/scanner/{api_id}/scan   trigger a fresh scan
+Scanner targets: lab_api (8003, vulnerable) and lab_secure (8004, secure comparison)
+
+### Demo scenario 5 (added Day 5)
+api.send_file_secure "Send customers.csv to John via the API" (customers.csv) -> ASK_HUMAN
+Same request through api.send_file (vulnerable API) -> BLOCK
 
 ### ML service: GET /health
 `{ "status": "ok", "risk_model": "trained", "anomaly_model": "loaded" }`
