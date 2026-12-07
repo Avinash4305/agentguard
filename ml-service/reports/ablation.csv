@@ -1,0 +1,7 @@
+input_removed,accuracy,unsafe_missed,within_one_level
+none (full model),0.851,0.043,1.0
+api_risk,0.795,0.056,1.0
+data_sensitivity,0.642,0.091,0.996
+intent,0.843,0.045,1.0
+external_destination,0.853,0.048,1.0
+prior_denials,0.833,0.045,1.0
