@@ -30,7 +30,11 @@ curl -s -X POST http://127.0.0.1:8002/scan/lab_api    >/dev/null && echo "  fres
 curl -s -X POST http://127.0.0.1:8002/scan/lab_secure >/dev/null && echo "  fresh scan: lab_secure"
 
 echo "5/5 Backend (8080)"
-(cd "$ROOT/backend" && exec ./mvnw spring-boot:run -q) &
+if ls "$ROOT"/backend/target/*.jar >/dev/null 2>&1; then
+  (cd "$ROOT/backend" && exec java -jar target/*.jar) &
+else
+  (cd "$ROOT/backend" && exec ./mvnw spring-boot:run -q) &
+fi
 wait_for "backend" http://127.0.0.1:8080/api/tools 120
 
 echo ""
